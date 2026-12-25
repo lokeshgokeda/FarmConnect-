@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FarmConnect demo: photo check</title>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;margin:16px}main{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}figure{margin:0}img{width:100%;aspect-ratio:4/3;object-fit:cover}figcaption{overflow-wrap:anywhere}footer{display:none}</style></head>
+<body><h1>Category photo check (demo)</h1><p>If a card still says “illustration”, the online photo did not load.</p><main id="g"></main>
+<script>
+localStorage.removeItem('farmconnect.photos.v1');
+['tractor','harvester','rotavator','cultivator','seed-drill','plough','sprayer','thresher','trailer','tiller','baler','drone'].forEach((c) => {
+  document.getElementById('g').insertAdjacentHTML('beforeend', '<figure><img src="assets/images/' + c + '-a.svg" alt="' + c + '"><figcaption><b>' + c + '</b><br><span>illustration</span></figcaption></figure>');
+});
+window.FC = {};
+setInterval(() => document.querySelectorAll('figure').forEach((f) => {
+  const i = f.querySelector('img'); if (i.dataset.svg) f.querySelector('span').textContent = decodeURIComponent(i.src.split('/').pop()).replace(/^\d+px-/, '');
+}), 1000);
+</script>
+<script src="assets/js/images.js"></script>
+</body></html>
